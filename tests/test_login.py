@@ -2,6 +2,8 @@ from selenium import webdriver
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
+from data import BASE_URL
+
 from locators import (
     NAME_INPUT,
     REGISTER_EMAIL_INPUT,
@@ -16,8 +18,6 @@ from locators import (
     LOGIN_FROM_FORGOT_BUTTON,
 )
 
-
-BASE_URL = "https://stellarburgers.education-services.ru"
 
 # Регистрация пользователя
 def register_user(driver, user):
@@ -67,110 +67,113 @@ def login(driver, user):
         lambda driver: "/login" not in driver.current_url
     )
 
-# Логин через кнопку Войти в аккаунт на главной странице
-def test_login_from_main_page(registered_user):
-    
-    driver = webdriver.Chrome()
 
-    try:
-        register_user(driver, registered_user)
+class TestLogin:
 
-        driver.get(BASE_URL)
+    # Логин через кнопку Войти в аккаунт на главной странице
+    def test_login_from_main_page(self, registered_user):
+        
+        driver = webdriver.Chrome()
 
-        wait = WebDriverWait(driver, 10)
+        try:
+            register_user(driver, registered_user)
 
-        wait.until(
-            EC.element_to_be_clickable(LOGIN_ACCOUNT_BUTTON)
-        ).click()
+            driver.get(BASE_URL)
 
-        wait.until(
-            EC.url_contains("/login")
-        )
+            wait = WebDriverWait(driver, 10)
 
-        login(driver, registered_user)
+            wait.until(
+                EC.element_to_be_clickable(LOGIN_ACCOUNT_BUTTON)
+            ).click()
 
-        assert "/login" not in driver.current_url
+            wait.until(
+                EC.url_contains("/login")
+            )
 
-    finally:
-        driver.quit()
+            login(driver, registered_user)
 
-# Логин через кнопку Личный кабинет
-def test_login_from_personal_account(registered_user):
-    
-    driver = webdriver.Chrome()
+            assert "/login" not in driver.current_url
 
-    try:
-        register_user(driver, registered_user)
+        finally:
+            driver.quit()
 
-        driver.get(BASE_URL)
+    # Логин через кнопку Личный кабинет
+    def test_login_from_personal_account(self, registered_user):
+        
+        driver = webdriver.Chrome()
 
-        wait = WebDriverWait(driver, 10)
+        try:
+            register_user(driver, registered_user)
 
-        wait.until(
-            EC.element_to_be_clickable(PERSONAL_ACCOUNT_BUTTON)
-        ).click()
+            driver.get(BASE_URL)
 
-        wait.until(
-            EC.url_contains("/login")
-        )
+            wait = WebDriverWait(driver, 10)
 
-        login(driver, registered_user)
+            wait.until(
+                EC.element_to_be_clickable(PERSONAL_ACCOUNT_BUTTON)
+            ).click()
 
-        assert "/login" not in driver.current_url
+            wait.until(
+                EC.url_contains("/login")
+            )
 
-    finally:
-        driver.quit()
+            login(driver, registered_user)
 
-# Логин через кнопку Войти в форме регистрации
-def test_login_from_registration(registered_user):
-    
-    driver = webdriver.Chrome()
+            assert "/login" not in driver.current_url
 
-    try:
-        register_user(driver, registered_user)
+        finally:
+            driver.quit()
 
-        driver.get(f"{BASE_URL}/register")
+    # Логин через кнопку Войти в форме регистрации
+    def test_login_from_registration(self, registered_user):
+        
+        driver = webdriver.Chrome()
 
-        wait = WebDriverWait(driver, 10)
+        try:
+            register_user(driver, registered_user)
 
-        wait.until(
-            EC.element_to_be_clickable(LOGIN_FROM_REGISTER_BUTTON)
-        ).click()
+            driver.get(f"{BASE_URL}/register")
 
-        wait.until(
-            EC.url_contains("/login")
-        )
+            wait = WebDriverWait(driver, 10)
 
-        login(driver, registered_user)
+            wait.until(
+                EC.element_to_be_clickable(LOGIN_FROM_REGISTER_BUTTON)
+            ).click()
 
-        assert "/login" not in driver.current_url
+            wait.until(
+                EC.url_contains("/login")
+            )
 
-    finally:
-        driver.quit()
+            login(driver, registered_user)
 
-# Логин через кнопку Войти в форме восстановления пароля
-def test_login_from_password_recovery(registered_user):
-    
-    driver = webdriver.Chrome()
+            assert "/login" not in driver.current_url
 
-    try:
-        register_user(driver, registered_user)
+        finally:
+            driver.quit()
 
-        driver.get(f"{BASE_URL}/forgot-password")
+    # Логин через кнопку Войти в форме восстановления пароля
+    def test_login_from_password_recovery(self, registered_user):
+        
+        driver = webdriver.Chrome()
 
-        wait = WebDriverWait(driver, 10)
+        try:
+            register_user(driver, registered_user)
 
-        wait.until(
-            EC.element_to_be_clickable(LOGIN_FROM_FORGOT_BUTTON)
-        ).click()
+            driver.get(f"{BASE_URL}/forgot-password")
 
-        wait.until(
-            EC.url_contains("/login")
-        )
+            wait = WebDriverWait(driver, 10)
 
-        login(driver, registered_user)
+            wait.until(
+                EC.element_to_be_clickable(LOGIN_FROM_FORGOT_BUTTON)
+            ).click()
 
-        assert "/login" not in driver.current_url
+            wait.until(
+                EC.url_contains("/login")
+            )
 
-    finally:
-        driver.quit()
+            login(driver, registered_user)
+
+            assert "/login" not in driver.current_url
+
+        finally:
+            driver.quit()
