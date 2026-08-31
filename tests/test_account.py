@@ -1,4 +1,3 @@
-from selenium import webdriver
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
@@ -63,10 +62,8 @@ def login(driver, user):
 class TestAccount:
 
     # Тест перехода в личный кабинет
-    def test_go_to_personal_account(self, registered_user):
+    def test_go_to_personal_account(self, driver, registered_user):
         
-        driver = webdriver.Chrome()
-
         register_user(driver, registered_user)
 
         login(driver, registered_user)
@@ -79,13 +76,10 @@ class TestAccount:
 
         assert "/account" in driver.current_url
 
-        driver.quit()
-
-    # Тест перехода из ЛК в конструктор
-    def test_go_from_account_to_constructor(self, registered_user):
         
-        driver = webdriver.Chrome()
-
+    # Тест перехода из ЛК в конструктор
+    def test_go_from_account_to_constructor(self, driver, registered_user):
+        
         register_user(driver, registered_user)
 
         login(driver, registered_user)
@@ -104,13 +98,10 @@ class TestAccount:
 
         assert driver.current_url == f"{BASE_URL}/"
 
-        driver.quit()
-
-    # Тест перехода в конструктор через лого
-    def test_go_from_account_to_constructor_by_logo(self, registered_user):
         
-        driver = webdriver.Chrome()
-
+    # Тест перехода в конструктор через лого
+    def test_go_from_account_to_constructor_by_logo(self, driver, registered_user):
+        
         register_user(driver, registered_user)
 
         login(driver, registered_user)
@@ -129,13 +120,10 @@ class TestAccount:
 
         assert driver.current_url == f"{BASE_URL}/"
 
-        driver.quit()
-
-    # Тест выхода из аккаунта
-    def test_logout(self, registered_user):
         
-        driver = webdriver.Chrome()
-
+    # Тест выхода из аккаунта
+    def test_logout(self, driver, registered_user):
+        
         register_user(driver, registered_user)
 
         login(driver, registered_user)
@@ -157,5 +145,3 @@ class TestAccount:
         )
 
         assert "/login" in driver.current_url
-
-        driver.quit()

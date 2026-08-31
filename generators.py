@@ -4,7 +4,7 @@ import string
 # Генерация уникального email
 def generate_email():
     digits = random.randint(100, 999)
-    return f"stanislavgaiduked52{digits}@yandex.ru"
+    return f"stanislavgaiduked50{digits}@yandex.ru"
 
 # Генерация пароля длиной не менее 6 символов
 def generate_password(length=8):

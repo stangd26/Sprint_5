@@ -1,4 +1,3 @@
-from selenium import webdriver
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
@@ -16,10 +15,8 @@ from locators import (
 class TestRegistration:
 
     # Тест успешкой регистрации
-    def test_successful_registration(self, registered_user):
+    def test_successful_registration(self, driver, registered_user):
         
-        driver = webdriver.Chrome()
-
         driver.get(f"{BASE_URL}/register")
 
         driver.find_element(*NAME_INPUT).send_keys(
@@ -42,13 +39,10 @@ class TestRegistration:
 
         assert "/login" in driver.current_url
 
-        driver.quit()
-
+       
     # Тест регистрации с некорректным паролем
-    def test_registration_with_invalid_password(self, registered_user):
+    def test_registration_with_invalid_password(self, driver, registered_user):
         
-        driver = webdriver.Chrome()
-
         driver.get(f"{BASE_URL}/register")
 
         driver.find_element(*NAME_INPUT).send_keys(
@@ -73,5 +67,3 @@ class TestRegistration:
 
         assert error.is_displayed()
         assert "Некорректный пароль" in error.text
-
-        driver.quit()

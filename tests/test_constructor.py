@@ -1,4 +1,3 @@
-from selenium import webdriver
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
@@ -14,10 +13,8 @@ from locators import (
 class TestConstructor:
 
     # Тест перехода к разделу Булки
-    def test_buns_section():
+    def test_buns_section(self, driver):
         
-        driver = webdriver.Chrome()
-
         driver.get(BASE_URL)
 
         buns = WebDriverWait(driver, 10).until(
@@ -26,13 +23,10 @@ class TestConstructor:
 
         assert "tab_tab_type_current" in buns.get_attribute("class")
 
-        driver.quit()
-
+       
     # Тест перехода к разделу Соусы
-    def test_sauces_section():
+    def test_sauces_section(self, driver):
         
-        driver = webdriver.Chrome()
-
         driver.get(BASE_URL)
 
         sauces = WebDriverWait(driver, 10).until(
@@ -47,13 +41,10 @@ class TestConstructor:
 
         assert "tab_tab_type_current" in sauces.get_attribute("class")
 
-        driver.quit()
-
+       
     # Тест перехода к разделу Начинки
-    def test_fillings_section():
+    def test_fillings_section(self, driver):
         
-        driver = webdriver.Chrome()
-
         driver.get(BASE_URL)
 
         fillings = WebDriverWait(driver, 10).until(
@@ -67,5 +58,3 @@ class TestConstructor:
         )
 
         assert "tab_tab_type_current" in fillings.get_attribute("class")
-
-        driver.quit()
